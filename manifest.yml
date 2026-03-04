@@ -1,0 +1,8 @@
+applications:
+  - name: my-cap-noauth
+    memory: 500M
+    buildpacks:
+      - nodejs_buildpack
+    command: npm start
+    env:
+      NODE_ENV: production

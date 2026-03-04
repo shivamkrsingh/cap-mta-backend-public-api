@@ -1,0 +1,8 @@
+{
+  "destinations": {
+    "EXTERNAL_SERVICE": {
+      "url": "https://api.restful-api.dev/",
+      "authentication": "NoAuthentication"
+    }
+  }
+}

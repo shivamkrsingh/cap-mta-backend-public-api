@@ -1,0 +1,203 @@
+{
+  "namespace": "schemaTarget",
+  "definitions": {
+    "schemaTarget.AirportTemp": {
+      "kind": "entity",
+      "elements": {
+        "Name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "IcaoCode": {
+          "type": "cds.String"
+        },
+        "IataCode": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "schemaTarget.Person": {
+      "kind": "entity",
+      "elements": {
+        "UserName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "FirstName": {
+          "type": "cds.String"
+        },
+        "LastName": {
+          "type": "cds.String",
+          "length": 26
+        },
+        "MiddleName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "schemaTarget.customer": {
+      "kind": "entity",
+      "elements": {
+        "Name": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "schemaTargetcustomer.customer": {
+      "kind": "entity",
+      "elements": {
+        "Name": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "RealTimeService": {
+      "@source": "srv/service.cds",
+      "kind": "service"
+    },
+    "RealTimeService.entitySet": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "schemaTarget.AirportTemp"
+          ]
+        }
+      },
+      "elements": {
+        "Name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "IcaoCode": {
+          "type": "cds.String"
+        },
+        "IataCode": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "RealTimeService.Persons": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "schemaTarget.Person"
+          ]
+        }
+      },
+      "elements": {
+        "UserName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "FirstName": {
+          "type": "cds.String"
+        },
+        "LastName": {
+          "type": "cds.String",
+          "length": 26
+        },
+        "MiddleName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "RealTimeService.customers": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "schemaTargetcustomer.customer"
+          ]
+        }
+      },
+      "elements": {
+        "Name": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "RealTimeService.customerss": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "schemaTargetcustomers.customers"
+          ]
+        }
+      },
+      "elements": {
+        "Name": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "schemaTargetcustomers.customers": {
+      "kind": "entity",
+      "elements": {
+        "Name": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.7.3",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}
